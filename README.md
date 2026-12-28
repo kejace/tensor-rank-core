@@ -9,6 +9,10 @@ Shared domain-independent Lean 4 (`v4.36.0`, module system) foundation for the
 - `TensorRankCore.SymmetricTensor.LeadingIndices` — initial-subspace pivot indices on finite ordered coordinate bases.
 - `TensorRankCore.Combinatorics.KneserDisjointness` — full rank / trivial kernel of the Kneser disjointness matrix $D_{n,k}$ over every field of characteristic zero.
 
+- `TensorRankCore.Tensor3.Basic` — three-way tensors, decompositions, and exact maximal rank.
+- `TensorRankCore.Tensor3.DiagonalizablePencil` — diagonal factors and perturbations of complex matrix pencils.
+- `TensorRankCore.Tensor3.ExteriorAlgebra` — the exterior-algebra tensor and its rank-eight certificate and lower bound.
+
 ## Palomar Registry Usage (Pattern B)
 
 Each paper under [`kejace/tensor-rank`](https://github.com/kejace/tensor-rank) pins `TensorRankCore` to an exact 40-character commit SHA in `lake-manifest.json` and imports it only from `Solution.lean` and proof modules, keeping `Challenge.lean` strictly Mathlib-only.

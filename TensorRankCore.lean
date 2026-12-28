@@ -3,3 +3,7 @@ module
 public import TensorRankCore.SymmetricTensor.Waring
 public import TensorRankCore.SymmetricTensor.LeadingIndices
 public import TensorRankCore.Combinatorics.KneserDisjointness
+
+public import TensorRankCore.Tensor3.Basic
+public import TensorRankCore.Tensor3.DiagonalizablePencil
+public import TensorRankCore.Tensor3.ExteriorAlgebra

@@ -1,0 +1,11 @@
+.lake/
+*.olean
+*.ilean
+*.c
+*.o
+__pycache__/
+opus_*.log
+opus_*.txt
+sol_*.log
+sol_*.txt
+*.tmp

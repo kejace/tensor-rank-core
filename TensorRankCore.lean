@@ -1,0 +1,5 @@
+module
+
+public import TensorRankCore.SymmetricTensor.Waring
+public import TensorRankCore.SymmetricTensor.LeadingIndices
+public import TensorRankCore.Combinatorics.KneserDisjointness

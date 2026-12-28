@@ -1,0 +1,14 @@
+# TensorRankCore
+
+Shared domain-independent Lean 4 (`v4.36.0`, module system) foundation for the
+[`kejace/tensor-rank`](https://github.com/kejace/tensor-rank) research programme.
+
+## Modules
+
+- `TensorRankCore.SymmetricTensor.Waring` — weighted/unweighted Waring decompositions and exact ranks, algebraically closed equivalence, multinomial linear-form power expansion, and elementary-symmetric coefficient lemmas.
+- `TensorRankCore.SymmetricTensor.LeadingIndices` — initial-subspace pivot indices on finite ordered coordinate bases.
+- `TensorRankCore.Combinatorics.KneserDisjointness` — full rank / trivial kernel of the Kneser disjointness matrix $D_{n,k}$ over every field of characteristic zero.
+
+## Palomar Registry Usage (Pattern B)
+
+Each paper under [`kejace/tensor-rank`](https://github.com/kejace/tensor-rank) pins `TensorRankCore` to an exact 40-character commit SHA in `lake-manifest.json` and imports it only from `Solution.lean` and proof modules, keeping `Challenge.lean` strictly Mathlib-only.

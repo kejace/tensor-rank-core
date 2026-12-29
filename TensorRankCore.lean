@@ -8,6 +8,7 @@ public import TensorRankCore.Tensor3.Basic
 public import TensorRankCore.Tensor3.DiagonalizablePencil
 public import TensorRankCore.Tensor3.ExteriorAlgebra
 public import TensorRankCore.Tensor3.RegularDecompositionOfZero
+public import TensorRankCore.Tensor3.BMAmplification
 public import TensorRankCore.Tensor3.PencilBorderRankGap
 
 public import TensorRankCore.ForMathlib.KrawczykCert

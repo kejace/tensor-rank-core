@@ -123,7 +123,7 @@ private lemma sum_powerset_neg_one_pow_card {K : Type*} [CommRing K] {α : Type*
           have := congrArg (fun t => t.erase a) hEq
           simpa [Finset.erase_insert ha₁, Finset.erase_insert ha₂] using this
       rw [hmap, add_neg_cancel]
-      simp [Finset.insert_ne_empty]
+      simp
     · rw [Finset.disjoint_left]
       intro R hR hRimg
       rcases Finset.mem_image.1 hRimg with ⟨R', _, rfl⟩

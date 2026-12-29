@@ -59,14 +59,14 @@ private theorem diagonal_factors_of_separable
   let e : Fin 4 ≃ A.charpoly.rootSet ℂ := (Fintype.equivOfCardEq hc).symm
   let d : Fin 4 → ℂ := fun i ↦ (e i).val
   have hd : Function.Injective d := Subtype.val_injective.comp e.injective
-  have he (i : Fin 4) : Module.End.HasEigenvalue A.toLin' (d i) := by
-    rw [Module.End.hasEigenvalue_iff_isRoot_charpoly, Matrix.charpoly_toLin']
+  have he (i : Fin 4) : Module.End.HasEigenvalue A.mulVecLin (d i) := by
+    rw [Module.End.hasEigenvalue_iff_isRoot_charpoly, Matrix.charpoly_mulVecLin]
     simpa [d, Polynomial.IsRoot, Polynomial.aeval_def] using
       Polynomial.aeval_eq_zero_of_mem_rootSet (e i).property
   choose v hv using fun i ↦ (he i).exists_hasEigenvector
   let b := basisOfPiSpaceOfLinearIndependent
-    (Module.End.eigenvectors_linearIndependent' A.toLin' d hd v hv)
-  have hb (i : Fin 4) : A.toLin' (b i) = d i • b i := by
+    (Module.End.eigenvectors_linearIndependent' A.mulVecLin d hd v hv)
+  have hb (i : Fin 4) : A.mulVecLin (b i) = d i • b i := by
     simpa [b] using (hv i).apply_eq_smul
   let b₀ := Pi.basisFun ℂ (Fin 4)
   let S := b₀.toMatrix b
@@ -77,7 +77,7 @@ private theorem diagonal_factors_of_separable
     ext i j
     rw [Matrix.mul_diagonal]
     have hij := congrFun (hb j) i
-    simpa [S, b₀, Module.Basis.toMatrix_apply, Matrix.toLin'_apply,
+    simpa [S, b₀, Module.Basis.toMatrix_apply, Matrix.mulVecLin_apply,
       Matrix.mulVec, dotProduct, Matrix.mul_apply, mul_comm] using hij
   calc
     A = A * (S * V) := by rw [hSV, Matrix.mul_one]

@@ -119,7 +119,7 @@ lemma coeff_linearForm_pow_eq_zero_of_sum_ne {K : Type*} [CommSemiring K] {n : �
       intro h0
       subst h0
       exact hne (by simp)
-    simp [hγ.symm]
+    simp [hγ]
   | succ d ih =>
     intro γ hne
     rw [pow_succ']
@@ -165,7 +165,7 @@ lemma factorial_mul_coeff_linearForm_pow {K : Type*} [CommSemiring K] {n : ℕ}
       ext i
       have hi : γ i ≤ ∑ j : Fin n, γ j :=
         Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)
-      simp only [Finsupp.coe_zero, Pi.zero_apply]
+      simp only [FunLike.coe_zero, Pi.zero_apply]
       omega
     subst hγ
     simp
@@ -259,7 +259,7 @@ lemma indicatorFinsupp_apply {n : ℕ} (t : Finset (Fin n)) (i : Fin n) :
     indicatorFinsupp t i = if i ∈ t then 1 else 0 := by
   classical
   have hmap : (indicatorFinsupp t) i = ∑ j ∈ t, (Finsupp.single j (1 : ℕ)) i :=
-    map_sum (Finsupp.applyAddHom i) (fun j => Finsupp.single j (1 : ℕ)) t
+    map_sum (FunLike.evalAddMonoidHom (Fin n →₀ ℕ) i) (fun j => Finsupp.single j (1 : ℕ)) t
   rw [hmap]
   simp [Finsupp.single_apply]
 
@@ -292,7 +292,8 @@ lemma coeff_esymm_eq {K : Type*} [CommSemiring K] {n d : ℕ} (γ : Fin n →₀
   rw [esymm_eq_sum_monomial, coeff_sum]
   have hterm : ∀ t : Finset (Fin n),
       (monomial (∑ i ∈ t, Finsupp.single i 1) (1 : K)).coeff γ =
-        if indicatorFinsupp t = γ then 1 else 0 := fun t => coeff_monomial ..
+        if indicatorFinsupp t = γ then 1 else 0 := fun t => by
+    rw [coeff_monomial]; simp only [indicatorFinsupp, eq_comm]
   simp_rw [hterm]
   by_cases h : (∑ i : Fin n, γ i) = d ∧ (∀ i : Fin n, γ i ≤ 1)
   · simp only [h]
